@@ -1,8 +1,13 @@
 using BikeRentApi.Feature.Bikes;
+using BikeRentApi.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddDbContext<AppDbContext>(
+    options => options.UseSqlServer(connectionString: builder.Configuration.GetConnectionString("Default")!));
 
 builder.Services.AddOpenApi();
 
