@@ -1,3 +1,5 @@
+using BikeRentApi.Feature.Bikes;
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddAuthorization();
@@ -14,5 +16,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.MapBikesEndpoint();
 
 app.Run();
