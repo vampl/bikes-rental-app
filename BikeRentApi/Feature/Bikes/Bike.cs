@@ -1,0 +1,12 @@
+﻿namespace BikeRentApi.Feature.Bikes;
+
+public class Bike
+{
+    public Guid Id { get; set; }
+
+    public string Model { get; set; } = string.Empty;
+    
+    public bool IsAvailable { get; set; }
+
+    public DateTimeOffset LastMaintenanceDate { get; set; }
+}
