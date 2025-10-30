@@ -1,0 +1,20 @@
+﻿using BikeRentApi.Feature.Bikes;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace BikeRentApi.Infrastructure.Configurations;
+
+public class BikeEntityConfiguration : IEntityTypeConfiguration<Bike>
+{
+    public void Configure(EntityTypeBuilder<Bike> builder)
+    {
+        builder.HasKey(bike => bike.Id);
+        
+        builder.Property(bike => bike.Model)
+            .HasMaxLength(32)
+            .IsRequired();
+        
+        builder.Property(bike => bike.IsAvailable)
+            .IsRequired();
+    }
+}
