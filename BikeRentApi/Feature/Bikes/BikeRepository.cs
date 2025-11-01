@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BikeRentApi.Feature.Bikes;
 
-public class BikeRepository(AppDbContext context)
+public class BikeRepository(AppDbContext context) : IBikeRepository
 {
     public IList<Bike> GetAll()
     {
