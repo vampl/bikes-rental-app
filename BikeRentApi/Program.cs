@@ -8,6 +8,9 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddDbContext<AppDbContext>(
     options => options.UseSqlServer(connectionString: builder.Configuration.GetConnectionString("Default")!));
+builder.Services.AddScoped<IBikeRepository, BikeRepository>();
+
+builder.Services.AddScoped<IBikeService, BikeService>();
 
 builder.Services.AddOpenApi();
 
