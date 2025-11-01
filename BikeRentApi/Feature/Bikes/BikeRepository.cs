@@ -46,32 +46,32 @@ public class BikeRepository(AppDbContext context) : IBikeRepository
         return true;
     }
 
-    public void Update(Bike bikeToUpdate)
+    public void Update(Bike updatedBike)
     {
-        Bike? existingBike = context.Bikes.FirstOrDefault(bike => bike.Id == bikeToUpdate.Id);
+        Bike? existingBike = context.Bikes.FirstOrDefault(bike => bike.Id == updatedBike.Id);
         
         if (existingBike == null)
         {
             throw new InvalidOperationException(
-                $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {bikeToUpdate.Id}");
+                $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {updatedBike.Id}");
         }
         
-        existingBike.Model =  bikeToUpdate.Model;
-        existingBike.IsAvailable = bikeToUpdate.IsAvailable;
-        existingBike.LastMaintenanceDate = bikeToUpdate.LastMaintenanceDate;
+        existingBike.Model =  updatedBike.Model;
+        existingBike.IsAvailable = updatedBike.IsAvailable;
+        existingBike.LastMaintenanceDate = updatedBike.LastMaintenanceDate;
         
         context.Bikes.Update(existingBike);
         context.SaveChanges();
     }
 
-    public void Delete(Bike bikeToUpdate)
+    public void Delete(Guid removeBikeId)
     {
-        Bike? existingBike = context.Bikes.FirstOrDefault(bike => bike.Id == bikeToUpdate.Id);
+        Bike? existingBike = context.Bikes.FirstOrDefault(bike => bike.Id == removeBikeId);
         
         if (existingBike == null)
         {
             throw new InvalidOperationException(
-                $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {bikeToUpdate.Id}");
+                $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {removeBikeId}");
         }
         
         context.Bikes.Remove(existingBike);
