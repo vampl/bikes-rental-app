@@ -1,0 +1,31 @@
+﻿using BikeRentApi.Features.Bikes.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
+
+namespace BikeRentApi.Features.Bikes.Endpoints;
+
+public static class GetBikes
+{
+    public static void MapGetBikes(this RouteGroupBuilder group)
+    {
+        group.MapGet("/", handler: Handle)
+            .WithSummary("Get all bikes")
+            .AllowAnonymous();
+    }
+    
+    public record Bike(Guid Id, string Model, string Availability);
+
+    public record Response(List<Bike> Bikes);
+    
+    private static Ok<Response> Handle(IBikeService bikeService)
+    {
+        return TypedResults.Ok(
+            new Response(
+                bikeService.ReadAll()
+                    .Select(
+                        bike => new Bike(
+                            Id: bike.Id,
+                            Model: bike.Model,
+                            Availability: bike.IsAvailable ? "Available" : "Rented"))
+                    .ToList()));
+    }
+}
