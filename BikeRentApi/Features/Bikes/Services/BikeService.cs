@@ -1,5 +1,6 @@
 ﻿using BikeRentApi.Features.Bikes.Data;
 using BikeRentApi.Features.Bikes.Entities;
+using BikeRentApi.Features.Bikes.Exceptions;
 using BikeRentApi.Features.Bikes.Models;
 
 namespace BikeRentApi.Features.Bikes.Services;
@@ -48,7 +49,7 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
                     LastMaintenanceDate = newBike.LastMaintenanceDate
                 });
         }
-        catch (InvalidOperationException exception) when (exception.Message.Contains("already exists"))
+        catch (DuplicateRecordException exception)
         {
             throw new InvalidOperationException("Creation error: Cannot create a bike that already created.", exception);
         }
@@ -82,9 +83,9 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
                     LastMaintenanceDate = updatedBike.LastMaintenanceDate
                 });
         }
-        catch (InvalidOperationException exception) when (exception.Message.Contains("doesn't have"))
+        catch (NotFoundRecordException exception)
         {
-            throw new InvalidOperationException("Creation error: Cannot update a bike that doesn't exists.", exception);
+            throw new InvalidOperationException("Edition error: Cannot update a bike that doesn't exists.", exception);
         }
     }
 
@@ -99,9 +100,9 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         {
             bikeRepository.Delete(removeBikeId);
         }
-        catch (InvalidOperationException exception) when (exception.Message.Contains("doesn't have"))
+        catch (InvalidOperationException exception)
         {
-            throw new InvalidOperationException("Creation error: Cannot remove a bike that doesn't exists.", exception);
+            throw new InvalidOperationException("Removal error: Cannot remove a bike that doesn't exists.", exception);
         }
     }
 }
