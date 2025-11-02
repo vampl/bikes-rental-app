@@ -1,4 +1,5 @@
-﻿using BikeRentApi.Features.Bikes.Data;
+﻿using BikeRentApi.Common;
+using BikeRentApi.Features.Bikes.Data;
 using BikeRentApi.Features.Bikes.Entities;
 using BikeRentApi.Features.Bikes.Exceptions;
 using BikeRentApi.Features.Bikes.Models;
@@ -21,7 +22,7 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         return bike == null ? null : new BikeDto { Id = bike.Id, Model = bike.Model, IsAvailable = bike.IsAvailable };
     }
 
-    public void Create(BikeDto newBike)
+    public Result<BikeDto> Create(BikeDto newBike)
     {
         if (newBike.Id != Guid.Empty)
         {
@@ -48,14 +49,16 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
                     IsAvailable = newBike.IsAvailable,
                     LastMaintenanceDate = newBike.LastMaintenanceDate
                 });
+            
+            return Result<BikeDto>.Ok(newBike);
         }
-        catch (DuplicateRecordException exception)
+        catch (DuplicateRecordException)
         {
-            throw new InvalidOperationException("Creation error: Cannot create a bike that already created.", exception);
+            return Result<BikeDto>.Fail("Creation error: Cannot create a bike that already created.");
         }
     }
 
-    public void Update(BikeDto updatedBike)
+    public Result<BikeDto> Update(BikeDto updatedBike)
     {
         if (updatedBike.Id != Guid.Empty)
         {
@@ -82,14 +85,16 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
                     IsAvailable = updatedBike.IsAvailable,
                     LastMaintenanceDate = updatedBike.LastMaintenanceDate
                 });
+            
+            return Result<BikeDto>.Ok();
         }
-        catch (NotFoundRecordException exception)
+        catch (NotFoundRecordException)
         {
-            throw new InvalidOperationException("Edition error: Cannot update a bike that doesn't exists.", exception);
+            return Result<BikeDto>.Fail(error: "Edition error: Cannot update a bike that doesn't exists.");
         }
     }
 
-    public void Remove(Guid removeBikeId)
+    public Result<BikeDto> Remove(Guid removeBikeId)
     {
         if (removeBikeId != Guid.Empty)
         {
@@ -99,10 +104,12 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         try
         {
             bikeRepository.Delete(removeBikeId);
+            
+            return Result<BikeDto>.Ok();
         }
-        catch (InvalidOperationException exception)
+        catch (InvalidOperationException)
         {
-            throw new InvalidOperationException("Removal error: Cannot remove a bike that doesn't exists.", exception);
+            return Result<BikeDto>.Fail("Removal error: Cannot remove a bike that doesn't exists.");
         }
     }
 }
