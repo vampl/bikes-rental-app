@@ -16,5 +16,13 @@ public class BikeEntityConfiguration : IEntityTypeConfiguration<Bike>
         
         builder.Property(bike => bike.IsAvailable)
             .IsRequired();
+        
+        builder.Property(bike => bike.LastMaintenanceDate)
+            .HasColumnType("datetimeoffset(7)")
+            .IsRequired(false);
+        
+        builder.Property(bike => bike.CreatedAt)
+            .HasColumnType("datetimeoffset(7)")
+            .IsRequired();
     }
 }
