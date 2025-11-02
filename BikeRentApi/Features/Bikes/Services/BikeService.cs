@@ -1,4 +1,8 @@
-﻿namespace BikeRentApi.Feature.Bikes;
+﻿using BikeRentApi.Features.Bikes.Data;
+using BikeRentApi.Features.Bikes.Entities;
+using BikeRentApi.Features.Bikes.Models;
+
+namespace BikeRentApi.Features.Bikes.Services;
 
 public class BikeService(IBikeRepository bikeRepository) : IBikeService
 {

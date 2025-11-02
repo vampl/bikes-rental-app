@@ -1,4 +1,6 @@
-using BikeRentApi.Feature.Bikes;
+using BikeRentApi.Features.Bikes.Data;
+using BikeRentApi.Features.Bikes.Endpoints;
+using BikeRentApi.Features.Bikes.Services;
 using BikeRentApi.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 

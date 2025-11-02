@@ -1,4 +1,6 @@
-﻿namespace BikeRentApi.Feature.Bikes;
+﻿using BikeRentApi.Features.Bikes.Models;
+
+namespace BikeRentApi.Features.Bikes.Services;
 
 public interface IBikeService
 {

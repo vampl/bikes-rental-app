@@ -1,7 +1,8 @@
-﻿using BikeRentApi.Infrastructure;
+﻿using BikeRentApi.Features.Bikes.Entities;
+using BikeRentApi.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
-namespace BikeRentApi.Feature.Bikes;
+namespace BikeRentApi.Features.Bikes.Data;
 
 public class BikeRepository(AppDbContext context) : IBikeRepository
 {

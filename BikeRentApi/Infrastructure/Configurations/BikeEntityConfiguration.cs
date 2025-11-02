@@ -1,4 +1,4 @@
-﻿using BikeRentApi.Feature.Bikes;
+﻿using BikeRentApi.Features.Bikes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

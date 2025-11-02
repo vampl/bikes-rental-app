@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using BikeRentApi.Feature.Bikes;
+using BikeRentApi.Features.Bikes.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BikeRentApi.Infrastructure;

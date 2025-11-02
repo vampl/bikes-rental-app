@@ -1,4 +1,7 @@
-﻿namespace BikeRentApi.Feature.Bikes;
+﻿using BikeRentApi.Features.Bikes.Models;
+using BikeRentApi.Features.Bikes.Services;
+
+namespace BikeRentApi.Features.Bikes.Endpoints;
 
 public static class BikeEndpoints
 {
