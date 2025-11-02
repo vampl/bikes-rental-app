@@ -1,4 +1,5 @@
 ﻿using BikeRentApi.Features.Bikes.Entities;
+using BikeRentApi.Features.Bikes.Exceptions;
 using BikeRentApi.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,7 @@ public class BikeRepository(AppDbContext context) : IBikeRepository
     {
         if (context.Bikes.Any(bike => bike.Id == newBike.Id))
         {
-            throw new InvalidOperationException(
+            throw new DuplicateRecordException(
                 $"{nameof(AppContext)}.{nameof(context.Bikes)} already contains record behind {newBike.Id}");
         }
         
@@ -53,7 +54,7 @@ public class BikeRepository(AppDbContext context) : IBikeRepository
         
         if (existingBike == null)
         {
-            throw new InvalidOperationException(
+            throw new NotFoundRecordException(
                 $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {updatedBike.Id}");
         }
         
@@ -71,7 +72,7 @@ public class BikeRepository(AppDbContext context) : IBikeRepository
         
         if (existingBike == null)
         {
-            throw new InvalidOperationException(
+            throw new NotFoundRecordException(
                 $"{nameof(AppContext)}.{nameof(context.Bikes)} doesn't have any record behind {removeBikeId}");
         }
         
