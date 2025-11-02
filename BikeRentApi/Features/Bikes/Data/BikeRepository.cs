@@ -34,20 +34,6 @@ public class BikeRepository(AppDbContext context) : IBikeRepository
         context.SaveChanges();
     }
 
-    public bool TryAdd(Bike newBike)
-    {
-        if (context.Bikes.Any(bike => bike.Id == newBike.Id))
-        {
-            return false;
-        }
-        
-        context.Bikes.Add(newBike);
-        
-        context.SaveChanges();
-
-        return true;
-    }
-
     public void Update(Bike updatedBike)
     {
         Bike? existingBike = context.Bikes.FirstOrDefault(bike => bike.Id == updatedBike.Id);

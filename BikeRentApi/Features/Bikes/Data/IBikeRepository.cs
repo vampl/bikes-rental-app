@@ -10,8 +10,6 @@ public interface IBikeRepository
     
     void Add(Bike newBike);
     
-    bool TryAdd(Bike newBike);
-    
     void Update(Bike updatedBike);
     
     void Delete(Guid removeBikeId);

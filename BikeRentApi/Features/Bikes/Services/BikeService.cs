@@ -54,33 +54,6 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         }
     }
 
-    public bool TryCreate(BikeDto newBike)
-    {
-        if (newBike.Id != Guid.Empty)
-        {
-            throw new ArgumentException("Validation error: Cannot create a bike with empty identifier field.");
-        }
-        
-        if (string.IsNullOrWhiteSpace(newBike.Model))
-        {
-            throw new ArgumentException("Validation error: Cannot create a bike with nullable or white spaced model name.");
-        }
-        
-        if (newBike.LastMaintenanceDate.Date >= DateTimeOffset.Now.Date)
-        {
-            throw new ArgumentException("Validation error: Cannot create a bike with maintenance date further than current date.");
-        }
-        
-        return bikeRepository.TryAdd(
-            new Bike
-            {
-                Id = newBike.Id,
-                Model = newBike.Model,
-                IsAvailable = newBike.IsAvailable,
-                LastMaintenanceDate = newBike.LastMaintenanceDate
-            });
-    }
-
     public void Update(BikeDto updatedBike)
     {
         if (updatedBike.Id != Guid.Empty)
