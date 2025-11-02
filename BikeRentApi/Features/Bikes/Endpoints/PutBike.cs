@@ -1,0 +1,38 @@
+﻿using BikeRentApi.Common;
+using BikeRentApi.Features.Bikes.Models;
+using BikeRentApi.Features.Bikes.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+
+namespace BikeRentApi.Features.Bikes.Endpoints;
+
+public static class PutBike
+{
+    public static void MapPutBike(this RouteGroupBuilder group)
+    {
+        group.MapPut("/", handler: Handle)
+            .WithSummary("Updates an existing rent bike")
+            .RequireAuthorization();
+    }
+    
+    public record Bike(Guid Id, string Model, string Availability, DateTimeOffset LastMaintenanceDate);
+
+    public record Request(Bike Bike);
+    
+    private static Results<NoContent, NotFound<string>> Handle([FromBody] Request request, IBikeService bikeService)
+    {
+        BikeDto bike = new()
+        {
+            Id =  request.Bike.Id,
+            Model = request.Bike.Model,
+            IsAvailable = request.Bike.Availability == "Available",
+            LastMaintenanceDate = request.Bike.LastMaintenanceDate
+        };
+        
+        Result<BikeDto> result = bikeService.Update(bike);
+
+        return result.Success
+            ? TypedResults.NoContent()
+            : TypedResults.NotFound(result.Error);
+    }
+}
