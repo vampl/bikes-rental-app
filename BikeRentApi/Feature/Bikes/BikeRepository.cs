@@ -5,7 +5,7 @@ namespace BikeRentApi.Feature.Bikes;
 
 public class BikeRepository(AppDbContext context) : IBikeRepository
 {
-    public IList<Bike> GetAll()
+    public List<Bike> GetAll()
     {
         return context.Bikes
             .AsNoTracking()

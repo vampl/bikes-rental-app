@@ -2,7 +2,7 @@
 
 public interface IBikeRepository
 {
-    IList<Bike> GetAll();
+    List<Bike> GetAll();
     
     Bike? Get(Guid bikeId);
     
