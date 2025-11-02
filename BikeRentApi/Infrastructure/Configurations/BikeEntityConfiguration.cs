@@ -23,6 +23,7 @@ public class BikeEntityConfiguration : IEntityTypeConfiguration<Bike>
         
         builder.Property(bike => bike.CreatedAt)
             .HasColumnType("datetimeoffset(7)")
+            .HasDefaultValueSql("getdate()")
             .IsRequired();
     }
 }
