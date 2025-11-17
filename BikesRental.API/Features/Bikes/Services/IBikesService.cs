@@ -3,7 +3,7 @@ using BikesRental.API.Features.Bikes.Models;
 
 namespace BikesRental.API.Features.Bikes.Services;
 
-public interface IBikeService
+public interface IBikesService
 {
     List<BikeDto> ReadAll();
     

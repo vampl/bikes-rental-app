@@ -6,18 +6,18 @@ using BikesRental.API.Features.Bikes.Models;
 
 namespace BikesRental.API.Features.Bikes.Services;
 
-public class BikeService(IBikeRepository bikeRepository) : IBikeService
+public class BikesService(IBikesRepository bikesRepository) : IBikesService
 {
     public List<BikeDto> ReadAll()
     {
-        return bikeRepository.GetAll()
+        return bikesRepository.GetAll()
             .Select(bike => new BikeDto { Id = bike.Id, Model = bike.Model, IsAvailable = bike.IsAvailable })
             .ToList();
     }
     
     public BikeDto? ReadById(Guid bikeId)
     {
-        Bike? bike = bikeRepository.Get(bikeId);
+        Bike? bike = bikesRepository.Get(bikeId);
 
         return bike == null ? null : new BikeDto { Id = bike.Id, Model = bike.Model, IsAvailable = bike.IsAvailable };
     }
@@ -41,7 +41,7 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         
         try
         {
-            bikeRepository.Add(
+            bikesRepository.Add(
                 new Bike
                 {
                     Id = newBike.Id,
@@ -77,7 +77,7 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         
         try
         {
-            bikeRepository.Update(
+            bikesRepository.Update(
                 new Bike
                 {
                     Id = updatedBike.Id,
@@ -103,7 +103,7 @@ public class BikeService(IBikeRepository bikeRepository) : IBikeService
         
         try
         {
-            bikeRepository.Delete(removeBikeId);
+            bikesRepository.Delete(removeBikeId);
             
             return Result<BikeDto>.Ok();
         }

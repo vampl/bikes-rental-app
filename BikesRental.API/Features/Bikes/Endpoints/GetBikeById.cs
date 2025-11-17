@@ -17,9 +17,9 @@ public static class GetBikeById
     
     public record Response(Bike Bike);
 
-    private static Results<Ok<Response>, NotFound<string>> Handle(Guid bikeId, IBikeService bikeService)
+    private static Results<Ok<Response>, NotFound<string>> Handle(Guid bikeId, IBikesService bikesService)
     {
-        BikeDto? bike = bikeService.ReadById(bikeId);
+        BikeDto? bike = bikesService.ReadById(bikeId);
 
         if (bike == null)
         {

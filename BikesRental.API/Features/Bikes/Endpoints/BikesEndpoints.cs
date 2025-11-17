@@ -1,6 +1,6 @@
 ﻿namespace BikesRental.API.Features.Bikes.Endpoints;
 
-public static class BikeEndpoints
+public static class BikesEndpoints
 {
     public static void MapBikesEndpoint(this WebApplication app)
     {

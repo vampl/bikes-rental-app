@@ -21,7 +21,7 @@ public static class PostBike
     
     public record Response(Guid Id);
     
-    private static Results<Created<Response>, Conflict<string>> Handle([FromBody] Request request, IBikeService bikeService)
+    private static Results<Created<Response>, Conflict<string>> Handle([FromBody] Request request, IBikesService bikesService)
     {
         BikeDto bike = new()
         {
@@ -30,7 +30,7 @@ public static class PostBike
             LastMaintenanceDate = request.Bike.LastMaintenanceDate
         };
         
-        Result<BikeDto> result = bikeService.Create(bike);
+        Result<BikeDto> result = bikesService.Create(bike);
 
         return result.Success
             ? TypedResults.Created("/api/bikes/", new Response(bike.Id))

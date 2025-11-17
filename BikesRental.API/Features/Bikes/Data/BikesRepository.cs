@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BikesRental.API.Features.Bikes.Data;
 
-public class BikeRepository(AppDbContext context) : IBikeRepository
+public class BikesRepository(AppDbContext context) : IBikesRepository
 {
     public List<Bike> GetAll()
     {

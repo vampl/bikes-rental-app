@@ -19,7 +19,7 @@ public static class PutBike
 
     public record Request(Bike Bike);
     
-    private static Results<NoContent, NotFound<string>> Handle([FromBody] Request request, IBikeService bikeService)
+    private static Results<NoContent, NotFound<string>> Handle([FromBody] Request request, IBikesService bikesService)
     {
         BikeDto bike = new()
         {
@@ -29,7 +29,7 @@ public static class PutBike
             LastMaintenanceDate = request.Bike.LastMaintenanceDate
         };
         
-        Result<BikeDto> result = bikeService.Update(bike);
+        Result<BikeDto> result = bikesService.Update(bike);
 
         return result.Success
             ? TypedResults.NoContent()

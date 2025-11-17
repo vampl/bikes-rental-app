@@ -2,7 +2,7 @@
 
 namespace BikesRental.API.Features.Bikes.Data;
 
-public interface IBikeRepository
+public interface IBikesRepository
 {
     List<Bike> GetAll();
     

@@ -14,9 +14,9 @@ public static class DeleteBike
             .RequireAuthorization();
     }
     
-    private static Results<NoContent, NotFound<string>> Handle(Guid removeBikeId, IBikeService bikeService)
+    private static Results<NoContent, NotFound<string>> Handle(Guid removeBikeId, IBikesService bikesService)
     {
-        Result<BikeDto> result = bikeService.Remove(removeBikeId);
+        Result<BikeDto> result = bikesService.Remove(removeBikeId);
 
         return result.Success
             ? TypedResults.NoContent()

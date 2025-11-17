@@ -16,11 +16,11 @@ public static class GetBikes
 
     public record Response(List<Bike> Bikes);
     
-    private static Ok<Response> Handle(IBikeService bikeService)
+    private static Ok<Response> Handle(IBikesService bikesService)
     {
         return TypedResults.Ok(
             new Response(
-                bikeService.ReadAll()
+                bikesService.ReadAll()
                     .Select(
                         bike => new Bike(
                             Id: bike.Id,
