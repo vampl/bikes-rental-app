@@ -1,10 +1,10 @@
-﻿using BikeRentApi.Common;
-using BikeRentApi.Features.Bikes.Models;
-using BikeRentApi.Features.Bikes.Services;
+﻿using BikesRental.API.Common;
+using BikesRental.API.Features.Bikes.Models;
+using BikesRental.API.Features.Bikes.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BikeRentApi.Features.Bikes.Endpoints;
+namespace BikesRental.API.Features.Bikes.Endpoints;
 
 public static class PostBike
 {

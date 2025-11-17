@@ -1,4 +1,4 @@
-﻿namespace BikeRentApi.Features.Bikes.Models;
+﻿namespace BikesRental.API.Features.Bikes.Models;
 
 public class BikeDto
 {

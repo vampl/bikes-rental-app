@@ -1,4 +1,4 @@
-﻿namespace BikeRentApi.Common;
+﻿namespace BikesRental.API.Common;
 
 public class Result<T>(bool success, T? value = default, string? error = null)
 {

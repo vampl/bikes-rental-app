@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
-using BikeRentApi.Features.Bikes.Entities;
+using BikesRental.API.Features.Bikes.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace BikeRentApi.Infrastructure;
+namespace BikesRental.API.Infrastructure;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {

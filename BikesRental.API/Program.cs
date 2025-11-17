@@ -1,7 +1,7 @@
-using BikeRentApi.Features.Bikes.Data;
-using BikeRentApi.Features.Bikes.Endpoints;
-using BikeRentApi.Features.Bikes.Services;
-using BikeRentApi.Infrastructure;
+using BikesRental.API.Features.Bikes.Data;
+using BikesRental.API.Features.Bikes.Endpoints;
+using BikesRental.API.Features.Bikes.Services;
+using BikesRental.API.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

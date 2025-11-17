@@ -1,10 +1,10 @@
-﻿using BikeRentApi.Common;
-using BikeRentApi.Features.Bikes.Data;
-using BikeRentApi.Features.Bikes.Entities;
-using BikeRentApi.Features.Bikes.Exceptions;
-using BikeRentApi.Features.Bikes.Models;
+﻿using BikesRental.API.Common;
+using BikesRental.API.Features.Bikes.Data;
+using BikesRental.API.Features.Bikes.Entities;
+using BikesRental.API.Features.Bikes.Exceptions;
+using BikesRental.API.Features.Bikes.Models;
 
-namespace BikeRentApi.Features.Bikes.Services;
+namespace BikesRental.API.Features.Bikes.Services;
 
 public class BikeService(IBikeRepository bikeRepository) : IBikeService
 {

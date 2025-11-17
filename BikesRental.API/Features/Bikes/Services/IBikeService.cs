@@ -1,7 +1,7 @@
-﻿using BikeRentApi.Common;
-using BikeRentApi.Features.Bikes.Models;
+﻿using BikesRental.API.Common;
+using BikesRental.API.Features.Bikes.Models;
 
-namespace BikeRentApi.Features.Bikes.Services;
+namespace BikesRental.API.Features.Bikes.Services;
 
 public interface IBikeService
 {

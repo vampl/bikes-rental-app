@@ -1,8 +1,8 @@
-﻿using BikeRentApi.Features.Bikes.Entities;
+﻿using BikesRental.API.Features.Bikes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BikeRentApi.Infrastructure.Configurations;
+namespace BikesRental.API.Infrastructure.Configurations;
 
 public class BikeEntityConfiguration : IEntityTypeConfiguration<Bike>
 {

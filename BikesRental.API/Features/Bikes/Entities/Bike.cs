@@ -1,4 +1,4 @@
-﻿namespace BikeRentApi.Features.Bikes.Entities;
+﻿namespace BikesRental.API.Features.Bikes.Entities;
 
 public class Bike
 {

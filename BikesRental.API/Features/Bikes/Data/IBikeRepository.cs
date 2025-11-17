@@ -1,6 +1,6 @@
-﻿using BikeRentApi.Features.Bikes.Entities;
+﻿using BikesRental.API.Features.Bikes.Entities;
 
-namespace BikeRentApi.Features.Bikes.Data;
+namespace BikesRental.API.Features.Bikes.Data;
 
 public interface IBikeRepository
 {

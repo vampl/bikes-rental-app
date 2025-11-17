@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BikeRentApi", "BikeRentApi\BikeRentApi.csproj", "{2BAB0532-7BB7-420A-A2C9-0C24F79F8D65}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BikesRental.API", "BikesRental.API\BikesRental.API.csproj", "{2BAB0532-7BB7-420A-A2C9-0C24F79F8D65}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
