@@ -24,7 +24,7 @@ public class BikesService(IBikesRepository bikesRepository) : IBikesService
 
     public Result<BikeDto> Create(BikeDto newBike)
     {
-        if (newBike.Id != Guid.Empty)
+        if (newBike.Id == Guid.Empty)
         {
             throw new ArgumentException("Validation error: Cannot create a bike with empty identifier field.");
         }
@@ -34,7 +34,7 @@ public class BikesService(IBikesRepository bikesRepository) : IBikesService
             throw new ArgumentException("Validation error: Cannot create a bike with nullable or white spaced model name.");
         }
         
-        if (newBike.LastMaintenanceDate.Date >= DateTimeOffset.Now.Date)
+        if (newBike.LastMaintenanceDate.Date > DateTimeOffset.Now.Date)
         {
             throw new ArgumentException("Validation error: Cannot create a bike with maintenance date further than current date.");
         }
@@ -60,7 +60,7 @@ public class BikesService(IBikesRepository bikesRepository) : IBikesService
 
     public Result<BikeDto> Update(BikeDto updatedBike)
     {
-        if (updatedBike.Id != Guid.Empty)
+        if (updatedBike.Id == Guid.Empty)
         {
             throw new ArgumentException("Validation error: Cannot update a bike with new empty identifier field.");
         }
@@ -70,7 +70,7 @@ public class BikesService(IBikesRepository bikesRepository) : IBikesService
             throw new ArgumentException("Validation error: Cannot create a bike with new nullable or white spaced model name.");
         }
         
-        if (updatedBike.LastMaintenanceDate.Date >= DateTimeOffset.Now.Date)
+        if (updatedBike.LastMaintenanceDate.Date > DateTimeOffset.Now.Date)
         {
             throw new ArgumentException("Validation error: Cannot create a bike with new maintenance date further than current date.");
         }
@@ -96,7 +96,7 @@ public class BikesService(IBikesRepository bikesRepository) : IBikesService
 
     public Result<BikeDto> Remove(Guid removeBikeId)
     {
-        if (removeBikeId != Guid.Empty)
+        if (removeBikeId == Guid.Empty)
         {
             throw new ArgumentException("Validation error: Cannot delete a bike by empty identifier field.");
         }
