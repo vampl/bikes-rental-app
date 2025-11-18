@@ -26,7 +26,7 @@ public static class PostBike
         BikeDto bike = new()
         {
             Model = request.Bike.Model,
-            IsAvailable = request.Bike.Availability == "Available",
+            IsAvailable = request.Bike.Availability.Equals("available", StringComparison.CurrentCultureIgnoreCase),
             LastMaintenanceDate = request.Bike.LastMaintenanceDate
         };
         
